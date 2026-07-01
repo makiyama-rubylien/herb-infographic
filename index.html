@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ローズマリーチンキの作り方</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ── リセット & ベース ─────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #2C1A0E;
+  --ink-light: #5A3E2B;
+  --sage:      #6B8F5E;
+  --sage-pale: #C8D9BB;
+  --amber:     #C8783A;
+  --amber-pale:#F2E0C8;
+  --cream:     #FAF6EE;
+  --paper:     #F5EFE2;
+  --blush:     #E8C4A0;
+  --mist:      #E4EDE0;
+  --white:     #FFFEFB;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── 水彩テクスチャ背景SVG ──────────────────── */
+.watercolor-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 20%, #c8d9bb88 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 75%, #f2e0c888 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 70% 10%, #e8c4a044 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 30% 85%, #c8d9bb44 0%, transparent 65%);
+}
+
+/* ── ラッパー ────────────────────────────────── */
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ── ヘッダー ────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 56px 20px 40px;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 13px;
+  letter-spacing: .25em;
+  color: var(--sage);
+  margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  display: block; width: 32px; height: 1px;
+  background: var(--sage);
+}
+
+.hero-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(28px, 7vw, 52px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  letter-spacing: -.01em;
+  margin-bottom: 8px;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--amber);
+  position: relative;
+}
+.hero-title em::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--amber-pale);
+  border-radius: 2px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: .1em;
+  margin-top: 10px;
+}
+
+/* ── 保存期間バッジ ──────────────────────────── */
+.badge-shelf {
+  display: inline-flex; flex-direction: column; align-items: center;
+  background: var(--mist);
+  border: 1.5px solid var(--sage-pale);
+  border-radius: 50%;
+  width: 88px; height: 88px;
+  justify-content: center;
+  position: absolute; top: 48px; right: 16px;
+  font-size: 10px; color: var(--sage);
+  line-height: 1.4;
+  text-align: center;
+}
+.badge-shelf strong {
+  font-size: 22px; font-weight: 700;
+  font-family: 'Shippori Mincho', serif;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* ── セクション共通 ──────────────────────────── */
+.section {
+  margin-top: 40px;
+}
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--sage);
+  color: var(--white);
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .12em;
+  padding: 5px 16px;
+  border-radius: 2px;
+  margin-bottom: 18px;
+}
+
+/* ── 材料カード ──────────────────────────────── */
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.ingr-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--amber-pale);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: transform .2s, box-shadow .2s;
+}
+.ingr-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px #c8783a18;
+}
+
+.ingr-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  width: 40px; text-align: center;
+}
+
+.ingr-text { flex: 1; }
+.ingr-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.ingr-amount {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px; font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+.ingr-note { font-size: 11px; color: var(--ink-light); margin-top: 2px; }
+
+/* ── 作り方ステップ ──────────────────────────── */
+.steps-list {
+  display: flex; flex-direction: column; gap: 0;
+}
+
+.step {
+  display: flex; gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px dashed var(--sage-pale);
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.step.visible { opacity: 1; transform: none; }
+
+.step-num {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  background: var(--sage);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px; font-weight: 600;
+  margin-top: 2px;
+}
+
+.step-body { flex: 1; }
+.step-title {
+  font-size: 16px; font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.step-desc {
+  font-size: 13px; color: var(--ink-light);
+  line-height: 1.75;
+}
+.step-tag {
+  display: inline-block;
+  background: var(--amber-pale);
+  color: var(--amber);
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+  margin-top: 6px;
+}
+
+/* ── ポイントボックス ────────────────────────── */
+.point-box {
+  background: var(--mist);
+  border-left: 3px solid var(--sage);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 20px;
+  margin-top: 28px;
+}
+.point-box-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--sage);
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.point-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.point-list li {
+  font-size: 13px; color: var(--ink-light);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.point-list li::before {
+  content: '●'; color: var(--sage); font-size: 8px; margin-top: 5px; flex-shrink: 0;
+}
+
+/* ── アレンジ ────────────────────────────────── */
+.arrange-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.arrange-card {
+  background: var(--white);
+  border: 1px solid var(--sage-pale);
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+  transition: transform .2s;
+}
+.arrange-card:hover { transform: translateY(-3px); }
+.arrange-icon { font-size: 28px; margin-bottom: 6px; }
+.arrange-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.arrange-desc { font-size: 11px; color: var(--ink-light); line-height: 1.5; }
+
+/* ── 保存について ────────────────────────────── */
+.storage-card {
+  background: var(--amber-pale);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-top: 4px;
+}
+.storage-icon { font-size: 32px; flex-shrink: 0; }
+.storage-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.storage-list li {
+  font-size: 13px; color: var(--ink-light);
+  display: flex; gap: 8px;
+}
+.storage-list li::before { content: '→'; color: var(--amber); }
+
+/* ── フッター ────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 48px 20px 0;
+  border-top: 1px solid var(--sage-pale);
+  margin-top: 56px;
+}
+.footer-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.footer-msg {
+  font-size: 13px; color: var(--ink-light);
+  letter-spacing: .08em;
+}
+
+/* ── 装飾的な草SVG（CSS drawing）────────────── */
+.herb-deco {
+  display: block; text-align: center;
+  font-size: 28px; margin: 8px 0;
+  opacity: .6;
+}
+
+/* ── レスポンシブ ────────────────────────────── */
+@media (max-width: 500px) {
+  .badge-shelf { width: 72px; height: 72px; font-size: 9px; }
+  .badge-shelf strong { font-size: 18px; }
+  .step { gap: 14px; }
+  .step-num { width: 36px; height: 36px; font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="watercolor-bg"></div>
+
+<div class="page">
+
+  <!-- ヘッダー -->
+  <header class="hero">
+    <div class="badge-shelf">
+      保存期間<br>冷蔵で<br><strong>約1年</strong>
+    </div>
+    <div class="hero-eyebrow">Rosemary Tincture</div>
+    <h1 class="hero-title">
+      ローズマリー<br><em>チンキ</em>の作り方
+    </h1>
+    <p class="hero-sub">無水エタノールで作る、万能ハーブエキス。</p>
+    <span class="herb-deco">🌿</span>
+  </header>
+
+  <!-- 材料 -->
+  <section class="section">
+    <div class="section-label">🧺 材料（でき上がり約100ml分）</div>
+    <div class="ingredients-grid">
+      <div class="ingr-item">
+        <div class="ingr-icon">🌿</div>
+        <div class="ingr-text">
+          <div class="ingr-name">乾燥ローズマリー</div>
+          <div class="ingr-amount">20g</div>
+          <div class="ingr-note">フレッシュは使わず乾燥タイプを</div>
+        </div>
+      </div>
+      <div class="ingr-item">
+        <div class="ingr-icon">🧴</div>
+        <div class="ingr-text">
+          <div class="ingr-name">無水エタノール</div>
+          <div class="ingr-amount">100ml</div>
+          <div class="ingr-note">化粧品グレード（IPなど）を選ぶ</div>
+        </div>
+      </div>
+      <div class="ingr-item">
+        <div class="ingr-icon">🫙</div>
+        <div class="ingr-text">
+          <div class="ingr-name">保存用ビン</div>
+          <div class="ingr-amount">1個</div>
+          <div class="ingr-note">広口・密閉・耐熱ガラス製</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作り方 -->
+  <section class="section">
+    <div class="section-label">✏️ 作り方</div>
+    <ol class="steps-list">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">ビンを煮沸消毒する</div>
+          <div class="step-desc">大きめの鍋に水とビンを入れ、沸騰後10分煮沸して自然乾燥させます。気泡なく乾かすのがポイント。</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">乾燥ローズマリーを入れる</div>
+          <div class="step-desc">完全に乾いたビンに乾燥ローズマリー20gを入れます。生のローズマリーは腐敗しやすいので使用しないこと。</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">無水エタノールを注ぐ</div>
+          <div class="step-desc">ローズマリーが全て浸るように無水エタノール100mlを加えます。</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">フタを閉めて馴染ませる</div>
+          <div class="step-desc">フタを閉めて軽く振り、ローズマリーとエタノールを馴染ませます。</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">暗所で2〜4週間保管</div>
+          <div class="step-desc">日の当たらない暗い場所で保管し、1日1〜2回ビンを振ります。</div>
+          <span class="step-tag">⏱ 2〜4週間</span>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-title">濾して完成</div>
+          <div class="step-desc">茶こしやコーヒーペーパーでローズマリーを濾します。葉を入れたままにすると腐敗の原因になるので必ず濾すこと。</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ポイント -->
+  <section class="section">
+    <div class="point-box">
+      <div class="point-box-title">💡 ポイント</div>
+      <ul class="point-list">
+        <li>無水エタノールは必ず「化粧品用・IPグレード」を選ぶ。工業用・燃料用は不可。</li>
+        <li>保管中は1日1〜2回振ってローズマリーをエタノールに馴染ませる。</li>
+        <li>完成後はローズマリーの葉を必ず濾して取り出す。</li>
+        <li>作った日をラベルに書いておくと便利。</li>
+        <li>引火しやすいため火気厳禁、誤飲注意。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- アレンジ -->
+  <section class="section">
+    <div class="section-label">✨ 活用アレンジ</div>
+    <div class="arrange-grid">
+      <div class="arrange-card">
+        <div class="arrange-icon">💧</div>
+        <div class="arrange-title">ルームスプレー</div>
+        <div class="arrange-desc">チンキ10g＋精製水20〜90ml。爽やかな香りで消臭効果も。</div>
+      </div>
+      <div class="arrange-card">
+        <div class="arrange-icon">🦟</div>
+        <div class="arrange-title">虫除けスプレー</div>
+        <div class="arrange-desc">チンキ10g＋グリセリン0.6g＋精製水40ml。蚊・ハエ・ダニ対策に。</div>
+      </div>
+      <div class="arrange-card">
+        <div class="arrange-icon">🛁</div>
+        <div class="arrange-title">入浴剤</div>
+        <div class="arrange-desc">湯船にチンキを数滴。爽やかな香りでリラックスバスに。</div>
+      </div>
+      <div class="arrange-card">
+        <div class="arrange-icon">🧴</div>
+        <div class="arrange-title">ローズマリークリーム</div>
+        <div class="arrange-desc">ワセリンとチンキを1:1で湯せん。冷やし固めれば完成。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 保存 -->
+  <section class="section">
+    <div class="section-label">🫙 保存について</div>
+    <div class="storage-card">
+      <div class="storage-icon">📦</div>
+      <ul class="storage-list">
+        <li>消毒済みのビンや容器に移して保存</li>
+        <li>冷暗所保管で保存期間の目安は約1年</li>
+        <li>使用前に色・においを確認してください</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="herb-deco">🌿🌿🌿</div>
+    <p class="footer-title">毎日の暮らしに、ハーブのある時間を。</p>
+    <p class="footer-msg">手づくりのやさしさを、日々のルーティンへ。</p>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+// スクロールで各ステップをフェードイン
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.step').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
